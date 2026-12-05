@@ -23,6 +23,7 @@ async function readBlobReports() {
   const { list } = require('@vercel/blob');
   const reports = [];
   let cursor;
+  let hasMore;
 
   do {
     const page = await list({ prefix: 'reports/', limit: 1000, cursor });
@@ -31,7 +32,8 @@ async function readBlobReports() {
       if (report) reports.push(report);
     }
     cursor = page.cursor;
-  } while (page.hasMore && cursor);
+    hasMore = page.hasMore;
+  } while (hasMore && cursor);
 
   return reports;
 }
