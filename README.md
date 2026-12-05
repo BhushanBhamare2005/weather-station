@@ -28,4 +28,4 @@ Open http://localhost:3000. Use `npm run dev` for Node's watch mode and `npm tes
 
 ## Deployment notes
 
-`vercel.json` provides a Vercel Node entry point. The included JSON store is suitable for local development and single-instance demonstrations; serverless deployments need a persistent writable database or external volume because function filesystems are ephemeral. For multiple concurrent writers, use SQLite or a managed database rather than JSON storage. Chart.js and Lucide are loaded from CDNs.
+`vercel.json` provides a Vercel Node entry point. Local development stores reports in `data/reports.json`; Vercel deployments store each report in a private Vercel Blob store. Connect a Blob store to the project so Vercel supplies `BLOB_STORE_ID` and OIDC credentials. Chart.js and Lucide are loaded from CDNs.
