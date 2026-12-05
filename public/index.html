@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Weather Station live conditions, forecasts, analytics, and observation reports.">
+  <title>Weather Station | Field conditions, clearly seen</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@latest" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="Weather Station home"><span class="brand-mark"><i data-lucide="cloud-sun"></i></span><span>weather<span class="brand-light">station</span></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><i data-lucide="layout-dashboard"></i><span>Overview</span></a>
+        <a class="nav-link" href="#live-weather"><i data-lucide="cloud-sun-rain"></i><span>Live weather</span></a>
+        <a class="nav-link" href="#forecast"><i data-lucide="calendar-days"></i><span>Forecast</span></a>
+        <a class="nav-link" href="#analytics"><i data-lucide="chart-no-axes-combined"></i><span>Analytics</span></a>
+        <a class="nav-link" href="#reports"><i data-lucide="clipboard-list"></i><span>Station reports</span></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="workspace-label">MANAGE</div>
+        <button class="nav-link" id="open-report"><i data-lucide="plus-circle"></i><span>Submit a report</span></button>
+        <a class="nav-link" href="#about"><i data-lucide="info"></i><span>About system</span></a>
+        <div class="sidebar-status"><span class="status-pulse"></span><span><strong>Station network</strong><small>All systems operational</small></span><i data-lucide="arrow-up-right"></i></div>
+        <div class="profile"><div class="avatar">WS</div><div><strong>Field observer</strong><small>Station operator</small></div><button class="icon-button" id="theme-toggle" aria-label="Toggle color theme" title="Toggle color theme"><i data-lucide="moon"></i></button></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <button class="icon-button menu-button" id="menu-toggle" aria-label="Open navigation"><i data-lucide="menu"></i></button>
+        <div class="breadcrumb"><span>Workspace</span><i data-lucide="chevron-right"></i><strong>Overview</strong></div>
+        <div class="topbar-actions">
+          <form class="search-form" id="city-search"><i data-lucide="search"></i><input id="city-input" type="search" placeholder="Search a city..." aria-label="Search city" value="London"><kbd>↵</kbd></form>
+          <span class="topbar-divider"></span>
+          <button class="icon-button" id="refresh-weather" aria-label="Refresh weather" title="Refresh weather"><i data-lucide="refresh-cw"></i></button>
+          <button class="icon-button notification-button" aria-label="Notifications" title="Notifications"><i data-lucide="bell"></i><span></span></button>
+          <div class="top-avatar">WS</div>
+        </div>
+      </header>
+
+      <div class="page-content">
+        <section class="welcome-row">
+          <div><p class="eyebrow" id="today-label">WEATHER STATION / TODAY</p><h1>Your weather, <span>at a glance.</span></h1><p class="welcome-subtitle">A clear view of conditions across your station network.</p></div>
+          <div class="updated-label"><span class="live-dot"></span><span id="updated-at">Updating conditions</span></div>
+        </section>
+
+        <section class="weather-hero" id="live-weather" aria-live="polite">
+          <div class="hero-art" aria-hidden="true"><div class="sun-halo"></div><div class="hero-cloud cloud-one"></div><div class="hero-cloud cloud-two"></div><div class="hero-orbit"></div></div>
+          <div class="hero-content"><div class="location-line"><i data-lucide="map-pin"></i><span id="location-name">London, United Kingdom</span><span class="data-badge" id="data-source">LIVE DATA</span></div><div class="temperature-line"><span id="current-temperature">--</span><span class="degree">°</span><div class="condition-block"><strong id="condition-text">Fetching conditions</strong><span>Feels like <b id="feels-like">--°</b></span></div></div><div class="hero-footer"><span id="hero-summary">Local conditions from Open-Meteo</span><span class="hero-divider"></span><span><i data-lucide="sunrise"></i><span id="sunrise">Sunrise --:--</span></span><span><i data-lucide="sunset"></i><span id="sunset">Sunset --:--</span></span></div></div>
+          <div class="hero-high-low"><span>Today's range</span><strong><b id="high-temperature">--°</b><i data-lucide="arrow-up"></i></strong><strong><b id="low-temperature">--°</b><i data-lucide="arrow-down"></i></strong><span class="range-track"><i id="range-fill"></i></span></div>
+          <div class="weather-alert" id="weather-notice" hidden></div>
+        </section>
+
+        <section class="metric-grid" aria-label="Current weather measurements">
+          <article class="metric-card metric-temp"><div class="metric-top"><span>Temperature</span><span class="metric-icon"><i data-lucide="thermometer"></i></span></div><div class="metric-value"><strong id="metric-temperature">--</strong><span>°C</span></div><div class="metric-foot"><span class="metric-spark spark-temp"></span><span>Feels <b id="metric-feels">--°</b></span></div></article>
+          <article class="metric-card metric-humidity"><div class="metric-top"><span>Humidity</span><span class="metric-icon"><i data-lucide="droplets"></i></span></div><div class="metric-value"><strong id="metric-humidity">--</strong><span>%</span></div><div class="metric-foot"><span class="metric-spark spark-humidity"></span><span>Relative humidity</span></div></article>
+          <article class="metric-card metric-wind"><div class="metric-top"><span>Wind speed</span><span class="metric-icon"><i data-lucide="wind"></i></span></div><div class="metric-value"><strong id="metric-wind">--</strong><span>km/h</span></div><div class="metric-foot"><span class="metric-spark spark-wind"></span><span id="wind-direction">Near surface</span></div></article>
+          <article class="metric-card metric-pressure"><div class="metric-top"><span>Pressure</span><span class="metric-icon"><i data-lucide="gauge"></i></span></div><div class="metric-value"><strong id="metric-pressure">--</strong><span>hPa</span></div><div class="metric-foot"><span class="metric-spark spark-pressure"></span><span>At station level</span></div></article>
+          <article class="metric-card metric-rain"><div class="metric-top"><span>Precipitation</span><span class="metric-icon"><i data-lucide="cloud-rain"></i></span></div><div class="metric-value"><strong id="metric-rain">--</strong><span>mm</span></div><div class="metric-foot"><span class="metric-spark spark-rain"></span><span>Current interval</span></div></article>
+          <article class="metric-card metric-uv"><div class="metric-top"><span>UV index</span><span class="metric-icon"><i data-lucide="sun"></i></span></div><div class="metric-value"><strong id="metric-uv">--</strong><span>/ 11</span></div><div class="metric-foot"><span class="uv-meter"><i id="uv-fill"></i></span><span id="uv-label">Moderate</span></div></article>
+        </section>
+
+        <section class="content-section forecast-section" id="forecast">
+          <div class="section-heading"><div><p class="eyebrow">LOOKING AHEAD</p><h2>7-day forecast</h2></div><span class="section-note" id="forecast-caption">Daily outlook · °C</span></div>
+          <div class="forecast-strip" id="forecast-list"><div class="forecast-loading">Loading forecast...</div></div>
+        </section>
+
+        <section class="content-section analytics-section" id="analytics">
+          <div class="section-heading"><div><p class="eyebrow">PATTERNS & TRENDS</p><h2>Weather analytics</h2></div><div class="filter-pills" role="group" aria-label="Chart time range"><button class="filter-pill active" data-range="24">24 hours</button><button class="filter-pill" data-range="7">7 days</button><button class="filter-pill" data-range="30">30 days</button></div></div>
+          <div class="chart-grid"><article class="chart-panel chart-wide"><div class="chart-heading"><div><h3>Temperature trend</h3><span>Hourly readings · °C</span></div><span class="chart-key"><i></i>Temperature</span></div><div class="chart-wrap"><canvas id="temperature-chart" aria-label="Temperature trend chart"></canvas></div></article><article class="chart-panel"><div class="chart-heading"><div><h3>Humidity</h3><span>Relative humidity · %</span></div><span class="chart-number" id="humidity-chart-value">--%</span></div><div class="chart-wrap small-chart"><canvas id="humidity-chart" aria-label="Humidity chart"></canvas></div></article><article class="chart-panel"><div class="chart-heading"><div><h3>Precipitation</h3><span>Rainfall · mm</span></div><span class="chart-number" id="rain-chart-value">-- mm</span></div><div class="chart-wrap small-chart"><canvas id="rain-chart" aria-label="Precipitation chart"></canvas></div></article><article class="chart-panel"><div class="chart-heading"><div><h3>Wind speed</h3><span>Hourly readings · km/h</span></div><span class="chart-number" id="wind-chart-value">-- km/h</span></div><div class="chart-wrap small-chart"><canvas id="wind-chart" aria-label="Wind speed chart"></canvas></div></article></div>
+        </section>
+
+        <section class="content-section reports-section" id="reports">
+          <div class="section-heading"><div><p class="eyebrow">FIELD OBSERVATIONS</p><h2>Recent station reports</h2></div><button class="button button-primary" id="add-report"><i data-lucide="plus"></i><span>New report</span></button></div>
+          <div class="report-toolbar"><label class="table-search"><i data-lucide="search"></i><input id="report-search" type="search" placeholder="Filter by station or city" aria-label="Filter reports"></label><label class="date-filter"><i data-lucide="calendar"></i><input id="report-date" type="date" aria-label="Filter reports by date"></label><span class="report-count" id="report-count">0 reports</span></div>
+          <div class="table-scroll"><table><thead><tr><th><button data-sort="stationId">STATION <i data-lucide="arrow-up-down"></i></button></th><th><button data-sort="city">CITY <i data-lucide="arrow-up-down"></i></button></th><th><button data-sort="temperature">TEMP.</button></th><th><button data-sort="humidity">HUMIDITY</button></th><th><button data-sort="windSpeed">WIND</button></th><th><button data-sort="observationDate">RECORDED <i data-lucide="arrow-up-down"></i></button></th><th>STATUS</th><th></th></tr></thead><tbody id="report-rows"><tr><td class="empty-table" colspan="8">No reports yet. Add the first station observation.</td></tr></tbody></table></div>
+        </section>
+
+        <footer class="page-footer" id="about"><span><span class="footer-mark"><i data-lucide="cloud-sun"></i></span> Weather Station <span class="footer-separator">·</span> A clearer view of your environment.</span><span>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span></footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog class="report-dialog" id="report-dialog" aria-labelledby="dialog-title">
+    <form id="report-form" novalidate>
+      <div class="dialog-header"><div><p class="eyebrow">FIELD OBSERVATION</p><h2 id="dialog-title">Submit a report</h2></div><button type="button" class="icon-button" id="close-dialog" aria-label="Close dialog"><i data-lucide="x"></i></button></div>
+      <div class="form-grid">
+        <label>Station name<input name="stationName" required maxlength="80" placeholder="e.g. North Ridge Station"></label>
+        <label>Station ID<input name="stationId" required maxlength="40" placeholder="e.g. WX-014"></label>
+        <label>City<input name="city" required maxlength="80" placeholder="e.g. Reykjavik"></label>
+        <label>Observation date<input name="observationDate" type="datetime-local" required></label>
+        <label>Temperature <small>°C</small><input name="temperature" type="number" min="-90" max="65" step="0.1" required placeholder="18.5"></label>
+        <label>Humidity <small>%</small><input name="humidity" type="number" min="0" max="100" step="1" required placeholder="64"></label>
+        <label>Wind speed <small>km/h</small><input name="windSpeed" type="number" min="0" max="400" step="0.1" required placeholder="12"></label>
+        <label>Pressure <small>hPa</small><input name="pressure" type="number" min="1" max="1200" step="0.1" required placeholder="1014"></label>
+        <label>Rainfall <small>mm</small><input name="rainfall" type="number" min="0" max="1000" step="0.1" required placeholder="0"></label>
+        <label>Weather condition<select name="condition" required><option value="">Select condition</option><option>Clear</option><option>Partly cloudy</option><option>Cloudy</option><option>Rain</option><option>Snow</option><option>Thunderstorm</option><option>Fog</option><option>Other</option></select></label>
+        <label class="full-field">Additional notes <small>Optional · 500 characters</small><textarea name="notes" maxlength="500" rows="3" placeholder="Anything else worth noting?"></textarea></label>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" class="button button-quiet" id="reset-form">Reset form</button><button type="submit" class="button button-primary" id="submit-report"><i data-lucide="send"></i><span>Submit report</span></button></div>
+    </form>
+  </dialog>
+  <dialog class="detail-dialog" id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><p class="eyebrow">STATION OBSERVATION</p><h2 id="detail-title">Report details</h2></div><button type="button" class="icon-button" id="close-details" aria-label="Close details"><i data-lucide="x"></i></button></div><div id="detail-content"></div><div class="dialog-actions"><button class="button button-danger" id="delete-report"><i data-lucide="trash-2"></i><span>Delete report</span></button><button class="button button-quiet" id="dismiss-details">Close</button></div></dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

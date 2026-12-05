@@ -1,0 +1,17 @@
+{
+  "name": "weather-station-dashboard",
+  "version": "1.0.0",
+  "description": "A responsive weather station dashboard with Open-Meteo data and JSON report storage.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
